@@ -1,0 +1,191 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme - LuxeDrive Pro
+   * Premium luxury car rental brand with deep navy, gold accents, and electric blue highlights
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+  */
+  :root {
+    /* Light mode - Premium light theme */
+    --background: 0 0% 98%;
+    --foreground: 220 13% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 15%;
+
+    /* Primary: Deep Navy Blue */
+    --primary: 220 25% 18%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Gold/Amber accent */
+    --secondary: 45 93% 51%;
+    --secondary-foreground: 220 25% 18%;
+
+    /* Muted: Light gray */
+    --muted: 220 13% 88%;
+    --muted-foreground: 220 13% 45%;
+
+    /* Accent: Electric Teal */
+    --accent: 190 80% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive: Red */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border and input */
+    --border: 220 13% 88%;
+    --input: 220 13% 94%;
+    --ring: 190 80% 55%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar-background: 220 25% 18%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 45 93% 51%;
+    --sidebar-primary-foreground: 220 25% 18%;
+    --sidebar-accent: 190 80% 55%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 25% 28%;
+    --sidebar-ring: 190 80% 55%;
+  }
+
+  .dark {
+    /* Dark mode */
+    --background: 220 25% 12%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 25% 18%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 25% 18%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Primary: Light for dark mode */
+    --primary: 0 0% 100%;
+    --primary-foreground: 220 25% 18%;
+
+    /* Secondary: Gold stays similar */
+    --secondary: 45 93% 51%;
+    --secondary-foreground: 220 25% 18%;
+
+    /* Muted: Darker gray */
+    --muted: 220 13% 35%;
+    --muted-foreground: 220 13% 70%;
+
+    /* Accent: Electric Teal */
+    --accent: 190 80% 55%;
+    --accent-foreground: 220 25% 12%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border and input */
+    --border: 220 25% 28%;
+    --input: 220 25% 22%;
+    --ring: 190 80% 55%;
+
+    /* Sidebar */
+    --sidebar-background: 220 25% 12%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 45 93% 51%;
+    --sidebar-primary-foreground: 220 25% 18%;
+    --sidebar-accent: 190 80% 55%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 25% 28%;
+    --sidebar-ring: 190 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rounding" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .button-luxury {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg;
+  }
+
+  .button-primary {
+    @apply button-luxury bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+
+  .button-secondary {
+    @apply button-luxury bg-secondary text-secondary-foreground hover:bg-secondary/90;
+  }
+
+  .button-accent {
+    @apply button-luxury bg-accent text-accent-foreground hover:bg-accent/90;
+  }
+
+  .card-luxury {
+    @apply bg-card text-card-foreground rounded-lg border border-border shadow-sm hover:shadow-lg transition-shadow;
+  }
+
+  .text-primary-light {
+    @apply text-primary-foreground;
+  }
+
+  .gradient-luxury {
+    @apply bg-gradient-to-br from-primary to-blue-900;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+}
